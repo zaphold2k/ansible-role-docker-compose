@@ -9,6 +9,8 @@
 - name: Install docker composes
   ansible.builtin.include_tasks: install.yml
   loop: "{{ docker_services | dict2items }}"
+  loop_control:
+    label: "{{ item.key }}"  # el item completo trae los env_files descifrados del vault
   tags:
     - install
 
@@ -16,6 +18,8 @@
 - name: Update and restart docker composes
   ansible.builtin.include_tasks: update.yml
   loop: "{{ docker_services | dict2items }}"
+  loop_control:
+    label: "{{ item.key }}"  # el item completo trae los env_files descifrados del vault
   tags:
     - update
     - pull
@@ -25,6 +29,8 @@
 - name: Start/Stop docker composes
   ansible.builtin.include_tasks: manage.yml
   loop: "{{ docker_services | dict2items }}"
+  loop_control:
+    label: "{{ item.key }}"  # el item completo trae los env_files descifrados del vault
   tags:
     - start
     - stop
