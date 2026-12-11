@@ -1,7 +1,8 @@
 ---
 - name: "[{{ item.key }}] [DEBUG] item to manage"
   ansible.builtin.debug:
-    var: item
+    # sin env_files: son secretos descifrados del vault
+    msg: "{{ item.value | dict2items | rejectattr('key', 'in', ['env_files']) | items2dict }}"
     verbosity: 2
 
 - name: "[{{ item.key }}] Stop docker compose service"
